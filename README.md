@@ -1,53 +1,72 @@
-<p align="center">
+<div align="center">
+
+# PassItOn
+
+### Someone's clutter is someone else's find.
+
+List it. Claim it. Pass it on.
+
+<p>
   <img src="https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js" alt="Next.js 14" />
   <img src="https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript" alt="TypeScript" />
   <img src="https://img.shields.io/badge/MongoDB-Atlas-green?style=for-the-badge&logo=mongodb" alt="MongoDB" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-3-38B2AC?style=for-the-badge&logo=tailwind-css" alt="Tailwind CSS" />
 </p>
 
-<h1 align="center">🎁 PassItOn</h1>
-
-<p align="center">
-  <strong>Share what you don't need. Get what you do.</strong>
+<p>
+  <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square" alt="MIT License" />
+  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square" alt="PRs Welcome" />
 </p>
 
-<p align="center">
-  PassItOn is a community-driven platform that connects people who want to give away items with those who need them.
-  <br />
-  Donors list items for free (or a small price), recipients browse and claim them — coordinated through WhatsApp and in-app messaging.
-</p>
+</div>
 
 ---
 
-## ✨ Features
+**PassItOn** is a community marketplace for giving things away instead of throwing them out. Donors post items — free or cheap — with photos and video. Recipients browse, claim, and coordinate pickup over WhatsApp or the built-in chat. No middleman, no shipping, no waste.
 
-### 🎁 For Donors
-- **List items** with photos, video, description, category, and price (or free)
-- **Dashboard** with stats — active, claimed, and closed items at a glance
-- **Manage listings** — mark as claimed, close, or delete items
-- **Order management** — view and confirm incoming orders
+## Table of Contents
 
-### 🛒 For Recipients
-- **Browse available items** with search and category filters
-- **Item detail pages** with photo galleries and video previews
-- **Shopping cart** with quantity management, persisted across sessions
-- **Claim via WhatsApp** — sends a pre-formatted order message to the donor
-- **Donor profiles** — view a donor's other listings and reputation
-
-### 💬 Messaging
-- **In-app real-time chat** between donors and recipients
-- **Floating chatbox** — always accessible from any page
-- **User search** — find and message any registered user
-
-### 🌗 General
-- **Dark mode / light mode** toggle with system preference detection
-- **JWT authentication** with bcrypt password hashing
-- **Responsive design** — works on mobile and desktop
-- **Role-based access** — separate dashboards and permissions for donors vs. recipients
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Getting Started](#-getting-started)
+- [Project Structure](#-project-structure)
+- [API Reference](#-api-reference)
+- [Contributing](#-contributing)
+- [License](#-license)
 
 ---
 
-## 🛠 Tech Stack
+## Features
+
+### For Donors
+| | |
+|---|---|
+| **List anything** | Photos, video, description, category, and a price — or `$0` |
+| **Dashboard at a glance** | Active, claimed, and closed items in one view |
+| **Full control** | Mark claimed, close, or delete listings anytime |
+| **Order inbox** | Review and confirm incoming claims |
+
+### For Recipients
+| | |
+|---|---|
+| **Browse & filter** | Search by keyword or category |
+| **Rich item pages** | Photo galleries, video previews, full details |
+| **Persistent cart** | Quantities saved across sessions |
+| **One-tap claim** | Pre-filled WhatsApp message sent straight to the donor |
+| **Donor profiles** | See their other listings and track record |
+
+### Messaging
+Real-time in-app chat between donors and recipients, with a **floating chatbox** available on every page and user search to find anyone on the platform.
+
+### Everything Else
+- Dark mode / light mode with system detection
+- JWT auth + bcrypt password hashing
+- Fully responsive, mobile-first design
+- Role-based dashboards for donors and recipients
+
+---
+
+## Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -61,15 +80,15 @@
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
 - **Node.js** ≥ 18.17
 - **npm** (comes with Node.js)
-- **MongoDB** — [Atlas (cloud, free tier)](https://www.mongodb.com/cloud/atlas) or a local instance
+- **MongoDB** — [Atlas free tier](https://www.mongodb.com/cloud/atlas) or a local instance
 
-### 1. Clone the repository
+### 1. Clone it
 
 ```bash
 git clone https://github.com/<your-username>/PassItOn.git
@@ -82,7 +101,7 @@ cd PassItOn
 npm install
 ```
 
-### 3. Configure environment variables
+### 3. Set up environment variables
 
 Create a `.env.local` file in the project root:
 
@@ -94,15 +113,15 @@ MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/?appName=C
 JWT_SECRET=your-secret-key-here
 ```
 
-### 4. Run the development server
+### 4. Run it
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) and you're in.
 
-### 5. Build for production
+### 5. Ship it
 
 ```bash
 npm run build
@@ -111,7 +130,7 @@ npm start
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 PassItOn/
@@ -150,16 +169,16 @@ PassItOn/
 
 ---
 
-## 📋 API Reference
+## API Reference
 
 | Method | Endpoint | Auth | Description |
-|---|---|---|---|
-| `POST` | `/api/auth/register` | ✗ | Register a new user |
-| `POST` | `/api/auth/login` | ✗ | Login with email/password |
+|---|---|:---:|---|
+| `POST` | `/api/auth/register` | — | Register a new user |
+| `POST` | `/api/auth/login` | — | Login with email/password |
 | `POST` | `/api/auth/logout` | ✓ | Logout |
-| `GET` | `/api/items` | ✗ | List all available items |
+| `GET` | `/api/items` | — | List all available items |
 | `POST` | `/api/items` | ✓ | Create a new item listing |
-| `GET` | `/api/items/[id]` | ✗ | Get item details |
+| `GET` | `/api/items/[id]` | — | Get item details |
 | `PATCH` | `/api/items/[id]` | ✓ | Update item status |
 | `DELETE` | `/api/items/[id]` | ✓ | Delete an item |
 | `GET` | `/api/donor/items` | ✓ | Get donor's own items |
@@ -176,24 +195,24 @@ PassItOn/
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-Contributions are welcome! Feel free to:
+Found a bug? Have an idea? PRs are genuinely welcome.
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
+1. Fork the repo
+2. Create a branch — `git checkout -b feature/amazing-feature`
+3. Commit — `git commit -m 'Add amazing feature'`
+4. Push — `git push origin feature/amazing-feature`
 5. Open a Pull Request
 
 ---
 
-## 📄 License
+## License
 
-This project is open source and available under the [MIT License](LICENSE).
+Open source under the [MIT License](LICENSE).
 
----
+<div align="center">
 
-<p align="center">
-  <strong>PassItOn</strong> — Sharing is caring. Give what you don't need to those who do. 💚
-</p>
+**PassItOn** — sharing is caring. 💚
+
+</div>
